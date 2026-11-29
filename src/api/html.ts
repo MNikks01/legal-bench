@@ -1,4 +1,4 @@
-import type { LeaderboardRow } from "./repository.js";
+import type { LeaderboardRow } from "../db/repository.js";
 
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

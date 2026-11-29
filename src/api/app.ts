@@ -1,12 +1,12 @@
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
-import { loadBenchmark, publicBenchmark, scoreSubmission, SubmissionSchema, type Benchmark } from "@legal-bench/core";
+import { loadBenchmark, publicBenchmark, scoreSubmission, SubmissionSchema, type Benchmark } from "../core/index.js";
 import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
 import { collectDefaultMetrics, Histogram, Registry } from "prom-client";
 import { z } from "zod";
-import type { Config } from "./config.js";
+import type { Config } from "../config.js";
 import { leaderboardPage } from "./html.js";
-import { hashKey, type Repository } from "./repository.js";
+import { hashKey, type Repository } from "../db/repository.js";
 
 export interface AppDeps {
   config: Pick<Config, "LOG_LEVEL" | "RATE_LIMIT_PER_MINUTE" | "SUBMIT_LIMIT_PER_MINUTE" | "TRUST_PROXY">;

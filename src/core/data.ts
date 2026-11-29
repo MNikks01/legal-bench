@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { BenchmarkSchema, type Benchmark } from "./schema.js";
 
-const dataUrl = (file: string) => new URL(`../data/${file}`, import.meta.url);
+const dataUrl = (file: string) => new URL(`../../data/${file}`, import.meta.url);
 
 let cached: Benchmark | undefined;
 

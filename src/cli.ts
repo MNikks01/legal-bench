@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { loadBenchmark } from "./data.js";
-import { baselineTarget, httpTarget, runHarness } from "./harness.js";
-import { SubmissionSchema } from "./schema.js";
-import { scoreSubmission } from "./scoring.js";
+import { loadBenchmark } from "./core/data.js";
+import { baselineTarget, httpTarget, runHarness } from "./core/harness.js";
+import { SubmissionSchema } from "./core/schema.js";
+import { scoreSubmission } from "./core/scoring.js";
 
 const usage = `legal-bench <command>
   run    --target baseline|<url> --name <system> [--out file]   run the benchmark against a system

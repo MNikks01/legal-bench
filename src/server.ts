@@ -1,8 +1,8 @@
 import pg from "pg";
-import { buildApp } from "./app.js";
+import { buildApp } from "./api/app.js";
 import { loadConfig } from "./config.js";
-import { migrate } from "./migrate.js";
-import { PgRepository } from "./repository.js";
+import { migrate } from "./db/migrate.js";
+import { PgRepository } from "./db/repository.js";
 
 const config = loadConfig();
 const pool = new pg.Pool({ connectionString: config.DATABASE_URL, max: 10 });
