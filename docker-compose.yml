@@ -1,3 +1,10 @@
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  stop_grace_period: 15s
+
 services:
   postgres:
     image: postgres:17-alpine
@@ -10,19 +17,28 @@ services:
       test: ["CMD-SHELL", "pg_isready -U legalbench"]
       interval: 5s
       retries: 10
+    restart: unless-stopped
 
-  legal-bench-api:
-    build: .
+  api:
+    <<: *hardened
+    build: { context: ., dockerfile: apps/api/Dockerfile }
     environment:
       DATABASE_URL: postgres://legalbench:${POSTGRES_PASSWORD}@postgres:5432/legalbench
       RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
       SUBMIT_LIMIT_PER_MINUTE: ${SUBMIT_LIMIT_PER_MINUTE:-10}
     ports: ["3000:3000"]
-    read_only: true
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
     depends_on:
       postgres: { condition: service_healthy }
+
+  web:
+    <<: *hardened
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    environment:
+      API_URL: http://api:3000
+    ports: ["3001:3001"]
+    tmpfs: [/app/apps/web/.next/cache]
+    depends_on:
+      api: { condition: service_healthy }
 
 volumes:
   pgdata:
