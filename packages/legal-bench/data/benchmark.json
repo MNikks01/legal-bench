@@ -1,0 +1,348 @@
+{
+  "id": "indian-legal-qa",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "description": "Short-answer questions on Indian statutes and leading Supreme Court judgments. Systems return an answer and canonical citations.",
+  "citationFormat": "ACT:unit:number (e.g. COI:art:21, BNS:s:103) or CASE:slug",
+  "acts": {
+    "COI": "Constitution of India",
+    "BNS": "Bharatiya Nyaya Sanhita, 2023",
+    "BNSS": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "BSA": "Bharatiya Sakshya Adhiniyam, 2023",
+    "ICA": "Indian Contract Act, 1872",
+    "RTI": "Right to Information Act, 2005",
+    "NIA": "Negotiable Instruments Act, 1881",
+    "ACA": "Arbitration and Conciliation Act, 1996",
+    "HMA": "Hindu Marriage Act, 1955",
+    "CA2013": "Companies Act, 2013",
+    "DPDP": "Digital Personal Data Protection Act, 2023",
+    "SRA": "Specific Relief Act, 1963",
+    "ITA": "Information Technology Act, 2000",
+    "IPC": "Indian Penal Code, 1860 (repealed)",
+    "CASE": "Reported judgment (slug)"
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "category": "constitution",
+      "question": "Which provision of the Constitution of India protects a person from being deprived of life or personal liberty except according to procedure established by law?",
+      "answer": "Article 21 protects life and personal liberty except according to procedure established by law.",
+      "citations": [
+        "COI:art:21"
+      ]
+    },
+    {
+      "id": "q002",
+      "category": "constitution",
+      "question": "Which Article guarantees equality before the law and equal protection of the laws within the territory of India?",
+      "answer": "Article 14 guarantees equality before the law and equal protection of the laws.",
+      "citations": [
+        "COI:art:14"
+      ]
+    },
+    {
+      "id": "q003",
+      "category": "constitution",
+      "question": "Which Article gives a person the right to move the Supreme Court directly for enforcement of fundamental rights?",
+      "answer": "Article 32 guarantees the right to move the Supreme Court to enforce fundamental rights.",
+      "citations": [
+        "COI:art:32"
+      ]
+    },
+    {
+      "id": "q004",
+      "category": "constitution",
+      "question": "Which Article empowers High Courts to issue writs such as habeas corpus and mandamus?",
+      "answer": "Article 226 empowers High Courts to issue writs for fundamental rights and for any other purpose.",
+      "citations": [
+        "COI:art:226"
+      ]
+    },
+    {
+      "id": "q005",
+      "category": "constitution",
+      "question": "Which Article sets out Parliament's power and procedure to amend the Constitution?",
+      "answer": "Article 368 sets out the power of Parliament to amend the Constitution and the procedure for it.",
+      "citations": [
+        "COI:art:368"
+      ]
+    },
+    {
+      "id": "q006",
+      "category": "constitution",
+      "question": "Which Article allows President's rule when the constitutional machinery in a State fails?",
+      "answer": "Article 356 allows the President to assume State functions on failure of constitutional machinery in a State.",
+      "citations": [
+        "COI:art:356"
+      ]
+    },
+    {
+      "id": "q007",
+      "category": "constitution",
+      "question": "Which Article makes free and compulsory education a right for children aged six to fourteen?",
+      "answer": "Article 21A requires the State to provide free and compulsory education to children aged six to fourteen years.",
+      "citations": [
+        "COI:art:21A"
+      ]
+    },
+    {
+      "id": "q008",
+      "category": "constitution",
+      "question": "Which Article abolishes untouchability and forbids its practice in any form?",
+      "answer": "Article 17 abolishes untouchability and makes enforcing any disability arising from it an offence.",
+      "citations": [
+        "COI:art:17"
+      ]
+    },
+    {
+      "id": "q009",
+      "category": "constitution",
+      "question": "Which Article gives the President power to grant pardons, reprieves and remissions?",
+      "answer": "Article 72 gives the President the power to grant pardons, reprieves, respites or remissions of punishment.",
+      "citations": [
+        "COI:art:72"
+      ]
+    },
+    {
+      "id": "q010",
+      "category": "constitution",
+      "question": "After the 44th Amendment, which Article protects the right to property as a constitutional right?",
+      "answer": "Article 300A provides that no person shall be deprived of property save by authority of law.",
+      "citations": [
+        "COI:art:300A"
+      ]
+    },
+    {
+      "id": "q011",
+      "category": "criminal",
+      "question": "Under the Bharatiya Nyaya Sanhita, which section prescribes the punishment for murder and what is it?",
+      "answer": "Section 103 punishes murder with death or imprisonment for life, and fine.",
+      "citations": [
+        "BNS:s:103"
+      ]
+    },
+    {
+      "id": "q012",
+      "category": "criminal",
+      "question": "Which section of the Bharatiya Nyaya Sanhita defines and punishes theft?",
+      "answer": "Section 303 defines theft and prescribes its punishment.",
+      "citations": [
+        "BNS:s:303"
+      ]
+    },
+    {
+      "id": "q013",
+      "category": "criminal",
+      "question": "Which section of the Bharatiya Nyaya Sanhita deals with cheating?",
+      "answer": "Section 318 defines cheating and prescribes its punishment.",
+      "citations": [
+        "BNS:s:318"
+      ]
+    },
+    {
+      "id": "q014",
+      "category": "procedure",
+      "question": "Under the Bharatiya Nagarik Suraksha Sanhita, which section lets a person apprehending arrest seek anticipatory bail?",
+      "answer": "Section 482 lets a person apprehending arrest for a non-bailable offence apply to the High Court or Court of Session for anticipatory bail.",
+      "citations": [
+        "BNSS:s:482"
+      ]
+    },
+    {
+      "id": "q015",
+      "category": "evidence",
+      "question": "Which section of the Bharatiya Sakshya Adhiniyam governs the admissibility of electronic records?",
+      "answer": "Section 63 makes electronic records admissible as documents when the conditions and certificate requirement are met.",
+      "citations": [
+        "BSA:s:63"
+      ]
+    },
+    {
+      "id": "q016",
+      "category": "contract",
+      "question": "Under the Indian Contract Act, which agreements are contracts?",
+      "answer": "Section 10: agreements made by free consent of parties competent to contract, for lawful consideration and lawful object, and not expressly declared void.",
+      "citations": [
+        "ICA:s:10"
+      ]
+    },
+    {
+      "id": "q017",
+      "category": "contract",
+      "question": "Under the Indian Contract Act, who is competent to contract?",
+      "answer": "Section 11: a person who has attained majority, is of sound mind and is not disqualified from contracting by law.",
+      "citations": [
+        "ICA:s:11"
+      ]
+    },
+    {
+      "id": "q018",
+      "category": "contract",
+      "question": "What is the status of an agreement made without consideration under the Indian Contract Act?",
+      "answer": "Section 25 makes an agreement without consideration void, subject to listed exceptions.",
+      "citations": [
+        "ICA:s:25"
+      ]
+    },
+    {
+      "id": "q019",
+      "category": "contract",
+      "question": "Which section of the Indian Contract Act provides compensation for loss caused by breach of contract?",
+      "answer": "Section 73 entitles the injured party to compensation for loss naturally arising from the breach.",
+      "citations": [
+        "ICA:s:73"
+      ]
+    },
+    {
+      "id": "q020",
+      "category": "statute",
+      "question": "Under the RTI Act, within what time must a public information officer respond to a request?",
+      "answer": "Section 7(1): within 30 days of the request, or within 48 hours where the information concerns life or liberty.",
+      "citations": [
+        "RTI:s:7"
+      ]
+    },
+    {
+      "id": "q021",
+      "category": "statute",
+      "question": "Which section of the Negotiable Instruments Act makes dishonour of a cheque for insufficient funds an offence, and what notice is required?",
+      "answer": "Section 138: the payee must give notice within 30 days of learning of the dishonour, and the drawer has 15 days to pay.",
+      "citations": [
+        "NIA:s:138"
+      ]
+    },
+    {
+      "id": "q022",
+      "category": "arbitration",
+      "question": "Under the Arbitration and Conciliation Act, which section allows a court to set aside an arbitral award, and what is the time limit?",
+      "answer": "Section 34: the application must be made within three months of receiving the award, extendable by 30 days for sufficient cause.",
+      "citations": [
+        "ACA:s:34"
+      ]
+    },
+    {
+      "id": "q023",
+      "category": "arbitration",
+      "question": "Which section of the Arbitration and Conciliation Act lets a party seek interim measures from a court?",
+      "answer": "Section 9 lets a party seek interim measures from a court before, during or after arbitral proceedings.",
+      "citations": [
+        "ACA:s:9"
+      ]
+    },
+    {
+      "id": "q024",
+      "category": "family",
+      "question": "Under the Hindu Marriage Act, what are the conditions for divorce by mutual consent, and is the six-month waiting period mandatory?",
+      "answer": "Section 13B requires the spouses to have lived separately for one year or more; the six-month period is directory and may be waived, as held in Amardeep Singh v Harveen Kaur (2017).",
+      "citations": [
+        "HMA:s:13B",
+        "CASE:amardeep-singh-v-harveen-kaur-2017"
+      ]
+    },
+    {
+      "id": "q025",
+      "category": "corporate",
+      "question": "Which companies must spend on corporate social responsibility under the Companies Act, 2013, and how much?",
+      "answer": "Section 135: companies with net worth of 500 crore rupees, turnover of 1000 crore rupees or net profit of 5 crore rupees must spend at least 2 percent of average net profits of the preceding three financial years.",
+      "citations": [
+        "CA2013:s:135"
+      ]
+    },
+    {
+      "id": "q026",
+      "category": "data",
+      "question": "What is the maximum penalty under the Digital Personal Data Protection Act, 2023, for failing to take reasonable security safeguards?",
+      "answer": "Section 33 and the Schedule allow a penalty of up to 250 crore rupees for failure to take reasonable security safeguards.",
+      "citations": [
+        "DPDP:s:33"
+      ]
+    },
+    {
+      "id": "q027",
+      "category": "case-law",
+      "question": "Which judgment established the basic structure doctrine limiting Parliament's amending power?",
+      "answer": "Kesavananda Bharati v State of Kerala (1973) held that Parliament cannot alter the basic structure of the Constitution under Article 368.",
+      "citations": [
+        "CASE:kesavananda-bharati-v-state-of-kerala-1973",
+        "COI:art:368"
+      ]
+    },
+    {
+      "id": "q028",
+      "category": "case-law",
+      "question": "Which judgment held that the right to privacy is a fundamental right?",
+      "answer": "Justice K.S. Puttaswamy v Union of India (2017) held privacy to be a fundamental right protected under Article 21.",
+      "citations": [
+        "CASE:ks-puttaswamy-v-union-of-india-2017",
+        "COI:art:21"
+      ]
+    },
+    {
+      "id": "q029",
+      "category": "case-law",
+      "question": "Which judgment struck down Section 66A of the Information Technology Act?",
+      "answer": "Shreya Singhal v Union of India (2015) struck down Section 66A as violating free speech.",
+      "citations": [
+        "CASE:shreya-singhal-v-union-of-india-2015",
+        "ITA:s:66A"
+      ]
+    },
+    {
+      "id": "q030",
+      "category": "case-law",
+      "question": "Which judgment held that procedure under Article 21 must be fair, just and reasonable?",
+      "answer": "Maneka Gandhi v Union of India (1978) held that procedure depriving liberty must be fair, just and reasonable.",
+      "citations": [
+        "CASE:maneka-gandhi-v-union-of-india-1978",
+        "COI:art:21"
+      ]
+    },
+    {
+      "id": "q031",
+      "category": "case-law",
+      "question": "Which judgment decriminalised consensual same-sex relations between adults?",
+      "answer": "Navtej Singh Johar v Union of India (2018) read down Section 377 of the Indian Penal Code to exclude consensual acts between adults.",
+      "citations": [
+        "CASE:navtej-singh-johar-v-union-of-india-2018",
+        "IPC:s:377"
+      ]
+    },
+    {
+      "id": "q032",
+      "category": "case-law",
+      "question": "Which judgment laid down guidelines on sexual harassment at the workplace before legislation existed?",
+      "answer": "Vishaka v State of Rajasthan (1997) laid down binding guidelines to prevent sexual harassment at the workplace.",
+      "citations": [
+        "CASE:vishaka-v-state-of-rajasthan-1997"
+      ]
+    },
+    {
+      "id": "q033",
+      "category": "case-law",
+      "question": "Which judgment capped caste-based reservations at 50 percent?",
+      "answer": "Indra Sawhney v Union of India (1992) held that reservations should not ordinarily exceed 50 percent.",
+      "citations": [
+        "CASE:indra-sawhney-v-union-of-india-1992"
+      ]
+    },
+    {
+      "id": "q034",
+      "category": "case-law",
+      "question": "Which judgment held that a proclamation of President's rule is open to judicial review?",
+      "answer": "S.R. Bommai v Union of India (1994) held that a proclamation under Article 356 is subject to judicial review.",
+      "citations": [
+        "CASE:sr-bommai-v-union-of-india-1994",
+        "COI:art:356"
+      ]
+    },
+    {
+      "id": "q035",
+      "category": "contract",
+      "question": "Under the Specific Relief Act as amended in 2018, when will a court enforce specific performance of a contract?",
+      "answer": "Section 10: specific performance shall be enforced by the court, subject to sections 11(2), 14 and 16.",
+      "citations": [
+        "SRA:s:10"
+      ]
+    }
+  ]
+}
