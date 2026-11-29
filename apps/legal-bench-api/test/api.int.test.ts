@@ -1,4 +1,4 @@
-import { loadBenchmark } from "@products/legal-bench";
+import { loadBenchmark } from "@legal-bench/core";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";

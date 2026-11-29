@@ -1,6 +1,6 @@
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
-import { loadBenchmark, publicBenchmark, scoreSubmission, SubmissionSchema, type Benchmark } from "@products/legal-bench";
+import { loadBenchmark, publicBenchmark, scoreSubmission, SubmissionSchema, type Benchmark } from "@legal-bench/core";
 import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
 import { collectDefaultMetrics, Histogram, Registry } from "prom-client";
 import { z } from "zod";
