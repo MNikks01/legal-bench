@@ -12,7 +12,7 @@ services:
       retries: 10
 
   legal-bench-api:
-    build: { context: ., dockerfile: apps/legal-bench-api/Dockerfile }
+    build: .
     environment:
       DATABASE_URL: postgres://legalbench:${POSTGRES_PASSWORD}@postgres:5432/legalbench
       RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}

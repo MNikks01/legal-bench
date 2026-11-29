@@ -1,6 +1,6 @@
 import pg from "pg";
 import { loadConfig } from "./config.js";
-import { PgRepository } from "./repository.js";
+import { PgRepository } from "./db/repository.js";
 
 const name = process.argv[2];
 if (!name) {

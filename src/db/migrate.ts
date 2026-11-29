@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import pg from "pg";
 
-const dir = new URL("../migrations/", import.meta.url);
+const dir = new URL("../../migrations/", import.meta.url);
 
 /** Applies pending SQL migrations in filename order, one transaction each, under an advisory lock. */
 export async function migrate(pool: pg.Pool): Promise<string[]> {

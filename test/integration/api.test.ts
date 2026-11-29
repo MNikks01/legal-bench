@@ -1,9 +1,9 @@
-import { loadBenchmark } from "@legal-bench/core";
+import { loadBenchmark } from "../../src/core/index.js";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { buildApp } from "../src/app.js";
-import { migrate } from "../src/migrate.js";
-import { PgRepository } from "../src/repository.js";
+import { buildApp } from "../../src/api/app.js";
+import { migrate } from "../../src/db/migrate.js";
+import { PgRepository } from "../../src/db/repository.js";
 
 const adminUrl = process.env.DATABASE_URL;
 const dbName = `lb_test_${process.pid}_${Date.now()}`;

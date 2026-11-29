@@ -4,7 +4,7 @@ An open benchmark for legal research systems on Indian law, a harness to run any
 
 ## Features
 
-- **Dataset** (`packages/legal-bench/data/benchmark.json`): 35 short-answer questions on the Constitution, BNS/BNSS/BSA, contract, arbitration, family, corporate and data-protection statutes, and leading Supreme Court judgments. Each has a gold answer and canonical citations (`COI:art:21`, `BNS:s:103`, `CASE:kesavananda-bharati-v-state-of-kerala-1973`).
+- **Dataset** (`data/benchmark.json`): 35 short-answer questions on the Constitution, BNS/BNSS/BSA, contract, arbitration, family, corporate and data-protection statutes, and leading Supreme Court judgments. Each has a gold answer and canonical citations (`COI:art:21`, `BNS:s:103`, `CASE:kesavananda-bharati-v-state-of-kerala-1973`).
 - **Scoring**: per question, 0.5 × citation F1 + 0.5 × answer token F1, averaged to 0–100, with a per-category breakdown. Unanswered questions score 0.
 - **Harness CLI** (`legal-bench`): runs the BM25 baseline or any HTTP system (`POST {questionId, question}` → `{answer, citations}`), scores locally, and submits.
 - **API + leaderboard**: API-key auth for submissions, best score per system, per-question reports, server-rendered leaderboard at `/`.
@@ -26,9 +26,9 @@ docker compose up -d --build              # API on :3000, migrations run on star
 docker compose exec legal-bench-api node dist/keys.js my-team   # prints an API key once
 
 pnpm build
-node packages/legal-bench/dist/cli.js run --target baseline --out sub.json   # or --target http://my-system/answer
-node packages/legal-bench/dist/cli.js score --file sub.json
-LEGAL_BENCH_API_KEY=lb_... node packages/legal-bench/dist/cli.js submit --file sub.json --api http://localhost:3000
+node dist/cli.js run --target baseline --out sub.json   # or --target http://my-system/answer
+node dist/cli.js score --file sub.json
+LEGAL_BENCH_API_KEY=lb_... node dist/cli.js submit --file sub.json --api http://localhost:3000
 ```
 
 Requires Node 24, pnpm 12, Docker.
@@ -37,12 +37,19 @@ Requires Node 24, pnpm 12, Docker.
 pnpm install && pnpm build && pnpm typecheck
 DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres pnpm test   # integration tests skip without it; each run uses its own database
 ```
-Load test: `k6 run -e API_KEY=lb_... apps/legal-bench-api/load/k6.js`.
+Load test: `k6 run -e API_KEY=lb_... load/k6.js`.
 
 ## Tech
 
-pnpm + Turborepo monorepo: `packages/legal-bench` (`@legal-bench/core`: dataset, scoring, baseline, harness CLI) and `apps/legal-bench-api` (HTTP service). TypeScript (ESM, strict), Fastify 5, Postgres 17 via `pg`, zod for config and input validation, Vitest, k6.
-The core package does no I/O beyond reading its data files; the API depends on it and on a `Repository` interface with one Postgres adapter.
+TypeScript (ESM, strict), Fastify 5, Postgres 17 via `pg`, zod for config and input validation, Vitest, k6.
+
+```
+data/          benchmark questions and the baseline's passage corpus
+src/core/      dataset loading, scoring, BM25 baseline, harness (no I/O beyond reading data/)
+src/cli.ts     harness CLI
+src/api/       HTTP routes and the leaderboard page
+src/db/        migration runner and the Postgres repository behind a Repository interface
+```
 
 Security: SHA-256-hashed API keys (shown once), a system name is owned by the first key that uses it, per-IP rate limit (120/min) plus per-key submit limit (10/min), 1 MB body limit, helmet headers, HTML escaping, authorization header redacted from logs, 5xx details hidden, env validated at boot, non-root read-only container. CI runs `pnpm audit`, build, typecheck, tests and a Docker build.
 
