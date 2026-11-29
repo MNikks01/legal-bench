@@ -1,12 +1,11 @@
-import helmet from "@fastify/helmet";
-import rateLimit from "@fastify/rate-limit";
-import { loadBenchmark, publicBenchmark, scoreSubmission, SubmissionSchema, type Benchmark } from "../core/index.js";
-import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
+import express from "express";
 import { collectDefaultMetrics, Histogram, Registry } from "prom-client";
 import { z } from "zod";
 import type { Config } from "../config.js";
-import { leaderboardPage } from "./html.js";
+import { loadBenchmark, publicBenchmark, scoreSubmission, SubmissionSchema, type Benchmark } from "../core/index.js";
 import { hashKey, type Repository } from "../db/repository.js";
+import { leaderboardPage } from "./html.js";
+import { bearerAuth, createBaseApp, finish, perMinute } from "./http.js";
 
 export interface AppDeps {
   config: Pick<Config, "LOG_LEVEL" | "RATE_LIMIT_PER_MINUTE" | "SUBMIT_LIMIT_PER_MINUTE" | "TRUST_PROXY">;
@@ -14,100 +13,59 @@ export interface AppDeps {
   benchmark?: Benchmark;
 }
 
-declare module "fastify" {
-  interface FastifyRequest {
-    apiKeyId?: number;
-  }
-}
-
 const LimitQuery = z.object({ limit: z.coerce.number().int().min(1).max(100).default(50) });
 const IdParams = z.object({ id: z.uuid() });
 
-export async function buildApp({ config, repo, benchmark = loadBenchmark() }: AppDeps) {
-  const app = Fastify({
-    logger: { level: config.LOG_LEVEL, redact: ["req.headers.authorization"] },
-    bodyLimit: 1024 * 1024,
-    trustProxy: config.TRUST_PROXY,
-    requestIdHeader: "x-request-id",
-  });
-
+export function buildApp({ config, repo, benchmark = loadBenchmark() }: AppDeps) {
   const registry = new Registry();
   collectDefaultMetrics({ register: registry });
-  const httpDuration = new Histogram({
-    name: "http_request_duration_seconds",
-    help: "HTTP request duration",
-    labelNames: ["method", "route", "status_code"],
-    registers: [registry],
-  });
-  app.addHook("onResponse", async (req, reply) => {
-    httpDuration.observe({ method: req.method, route: req.routeOptions.url ?? "unmatched", status_code: reply.statusCode }, reply.elapsedTime / 1000);
-  });
+  const httpDuration = new Histogram({ name: "http_request_duration_seconds", help: "HTTP request duration", labelNames: ["method", "route", "status_code"], registers: [registry] });
 
-  await app.register(helmet);
-  await app.register(rateLimit, { max: config.RATE_LIMIT_PER_MINUTE, timeWindow: "1 minute" });
+  const app = createBaseApp({ logLevel: config.LOG_LEVEL, trustProxy: config.TRUST_PROXY, httpDuration });
+  const authenticate = bearerAuth((k) => repo.findActiveKeyId(k));
 
-  app.setErrorHandler((err: { statusCode?: number; message: string }, req, reply) => {
-    const status = err.statusCode ?? 500;
-    if (status >= 500) req.log.error({ err }, "request failed");
-    reply.status(status).send({ error: status >= 500 ? "Internal Server Error" : err.message });
-  });
-
-  const authenticate = async (req: FastifyRequest, reply: FastifyReply) => {
-    const match = /^Bearer (\S+)$/.exec(req.headers.authorization ?? "");
-    const keyId = match ? await repo.findActiveKeyId(match[1]!) : undefined;
-    if (keyId === undefined) return reply.status(401).send({ error: "Missing or invalid API key" });
-    req.apiKeyId = keyId;
-  };
-
-  app.get("/healthz", { config: { rateLimit: false } }, async () => ({ status: "ok" }));
-  app.get("/readyz", { config: { rateLimit: false } }, async (_req, reply) => {
+  // Operational endpoints sit before the rate limiter.
+  app.get("/healthz", (_req, res) => void res.json({ status: "ok" }));
+  app.get("/readyz", async (_req, res) => {
     try {
       await repo.ping();
-      return { status: "ready" };
+      res.json({ status: "ready" });
     } catch {
-      return reply.status(503).send({ status: "unavailable" });
+      res.status(503).json({ status: "unavailable" });
     }
   });
-  app.get("/metrics", { config: { rateLimit: false } }, async (_req, reply) => reply.type(registry.contentType).send(await registry.metrics()));
+  app.get("/metrics", async (_req, res) => void res.type(registry.contentType).send(await registry.metrics()));
+
+  app.use(perMinute(config.RATE_LIMIT_PER_MINUTE));
+  app.use(express.json({ limit: "1mb" }));
 
   const publicView = publicBenchmark(benchmark);
-  app.get("/v1/benchmark", async () => publicView);
+  app.get("/v1/benchmark", (_req, res) => void res.json(publicView));
 
-  app.get("/v1/leaderboard", async (req) => {
+  app.get("/v1/leaderboard", async (req, res) => {
     const { limit } = LimitQuery.parse(req.query);
-    return { benchmark: { id: benchmark.id, version: benchmark.version }, entries: await repo.leaderboard(benchmark.version, limit) };
+    res.json({ benchmark: { id: benchmark.id, version: benchmark.version }, entries: await repo.leaderboard(benchmark.version, limit) });
   });
 
-  app.get("/v1/submissions/:id", async (req, reply) => {
+  app.get("/v1/submissions/:id", async (req, res) => {
     const params = IdParams.safeParse(req.params);
     const sub = params.success ? await repo.getSubmission(params.data.id) : undefined;
-    return sub ?? reply.status(404).send({ error: "Not found" });
+    if (!sub) return void res.status(404).json({ error: "Not found" });
+    res.json(sub);
   });
 
-  app.post(
-    "/v1/submissions",
-    {
-      preHandler: authenticate,
-      config: {
-        rateLimit: {
-          max: config.SUBMIT_LIMIT_PER_MINUTE,
-          timeWindow: "1 minute",
-          keyGenerator: (req: FastifyRequest) => hashKey(req.headers.authorization ?? req.ip),
-        },
-      },
-    },
-    async (req, reply) => {
-      const parsed = SubmissionSchema.safeParse(req.body);
-      if (!parsed.success) return reply.status(400).send({ error: "Invalid submission", issues: z.treeifyError(parsed.error) });
-      const report = scoreSubmission(benchmark, parsed.data);
-      const saved = await repo.saveSubmission(req.apiKeyId!, parsed.data.systemName, report);
-      if (!saved.ok) return reply.status(409).send({ error: "System name is registered to another API key" });
-      const { results: _results, ...summary } = report;
-      return reply.status(201).send({ id: saved.id, systemName: parsed.data.systemName, ...summary });
-    },
-  );
+  const submitLimit = perMinute(config.SUBMIT_LIMIT_PER_MINUTE, (req) => hashKey(req.headers.authorization ?? `ip:${req.ip}`));
+  app.post("/v1/submissions", submitLimit, authenticate, async (req, res) => {
+    const parsed = SubmissionSchema.safeParse(req.body);
+    if (!parsed.success) return void res.status(400).json({ error: "Invalid submission", issues: z.treeifyError(parsed.error) });
+    const report = scoreSubmission(benchmark, parsed.data);
+    const saved = await repo.saveSubmission(res.locals.apiKeyId as number, parsed.data.systemName, report);
+    if (!saved.ok) return void res.status(409).json({ error: "System name is registered to another API key" });
+    const { results: _results, ...summary } = report;
+    res.status(201).json({ id: saved.id, systemName: parsed.data.systemName, ...summary });
+  });
 
-  app.get("/", async (_req, reply) => reply.type("text/html; charset=utf-8").send(leaderboardPage(benchmark, await repo.leaderboard(benchmark.version, 100))));
+  app.get("/", async (_req, res) => void res.type("html").send(leaderboardPage(benchmark, await repo.leaderboard(benchmark.version, 100))));
 
-  return app;
+  return finish(app);
 }

@@ -41,19 +41,19 @@ Load test: `k6 run -e API_KEY=lb_... load/k6.js`.
 
 ## Tech
 
-TypeScript (ESM, strict), Fastify 5, Postgres 17 via `pg`, zod for config and input validation, Vitest, k6.
+TypeScript (ESM, strict), Express 5 with helmet, express-rate-limit and pino-http, Postgres 17 via `pg`, zod for config and input validation, Vitest + supertest, k6.
 
 ```
 data/          benchmark questions and the baseline's passage corpus
 src/core/      dataset loading, scoring, BM25 baseline, harness (no I/O beyond reading data/)
 src/cli.ts     harness CLI
-src/api/       HTTP routes and the leaderboard page
+src/api/       Express setup (http.ts), routes and the leaderboard page
 src/db/        migration runner and the Postgres repository behind a Repository interface
 ```
 
 Security: SHA-256-hashed API keys (shown once), a system name is owned by the first key that uses it, per-IP rate limit (120/min) plus per-key submit limit (10/min), 1 MB body limit, helmet headers, HTML escaping, authorization header redacted from logs, 5xx details hidden, env validated at boot, non-root read-only container. CI runs `pnpm audit`, build, typecheck, tests and a Docker build.
 
-Measured on an M-series laptop, Docker stack: 50 users reading with 0.5 s think time plus 20 submissions/s for 45 s gave 0 errors, p95 27 ms reads and 19 ms submissions. Without think time it served about 8,500 req/s, at which point the rate limiter rejected most reads, as designed.
+**Measured** on an M-series laptop with the API on the host and Postgres in Docker, rate limits raised for the single load-test IP: 50 users reading with 0.5 s think time plus 20 submissions/s for 45 s. That gave 0 errors in 11,677 requests, with a 95th-percentile latency of 23 ms for reads and 63 ms for submissions.
 
 ## Tradeoffs
 
