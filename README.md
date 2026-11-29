@@ -41,7 +41,7 @@ Load test: `k6 run -e API_KEY=lb_... apps/legal-bench-api/load/k6.js`.
 
 ## Tech
 
-pnpm + Turborepo monorepo: `packages/legal-bench` (dataset, scoring, baseline, harness CLI) and `apps/legal-bench-api` (HTTP service). TypeScript (ESM, strict), Fastify 5, Postgres 17 via `pg`, zod for config and input validation, Vitest, k6.
+pnpm + Turborepo monorepo: `packages/legal-bench` (`@legal-bench/core`: dataset, scoring, baseline, harness CLI) and `apps/legal-bench-api` (HTTP service). TypeScript (ESM, strict), Fastify 5, Postgres 17 via `pg`, zod for config and input validation, Vitest, k6.
 The core package does no I/O beyond reading its data files; the API depends on it and on a `Repository` interface with one Postgres adapter.
 
 Security: SHA-256-hashed API keys (shown once), a system name is owned by the first key that uses it, per-IP rate limit (120/min) plus per-key submit limit (10/min), 1 MB body limit, helmet headers, HTML escaping, authorization header redacted from logs, 5xx details hidden, env validated at boot, non-root read-only container. CI runs `pnpm audit`, build, typecheck, tests and a Docker build.

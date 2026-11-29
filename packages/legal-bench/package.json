@@ -1,5 +1,5 @@
 {
-  "name": "@products/legal-bench",
+  "name": "@legal-bench/core",
   "version": "0.1.0",
   "private": true,
   "type": "module",

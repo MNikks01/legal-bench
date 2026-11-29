@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import pg from "pg";
-import type { ScoreReport } from "@products/legal-bench";
+import type { ScoreReport } from "@legal-bench/core";
 
 export interface LeaderboardRow {
   id: string;

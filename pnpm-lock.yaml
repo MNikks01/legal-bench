@@ -187,7 +187,7 @@ importers:
       '@fastify/rate-limit':
         specifier: ^11.3.0
         version: 11.3.0
-      '@products/legal-bench':
+      '@legal-bench/core':
         specifier: workspace:*
         version: link:../../packages/legal-bench
       fastify:
