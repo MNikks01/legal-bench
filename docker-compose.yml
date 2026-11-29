@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: legalbench
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: legalbench
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U legalbench"]
+      interval: 5s
+      retries: 10
+
+  legal-bench-api:
+    build: { context: ., dockerfile: apps/legal-bench-api/Dockerfile }
+    environment:
+      DATABASE_URL: postgres://legalbench:${POSTGRES_PASSWORD}@postgres:5432/legalbench
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+      SUBMIT_LIMIT_PER_MINUTE: ${SUBMIT_LIMIT_PER_MINUTE:-10}
+    ports: ["3000:3000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  pgdata:
