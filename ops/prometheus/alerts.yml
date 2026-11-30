@@ -1,0 +1,23 @@
+groups:
+  - name: api
+    rules:
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "API scrape target is down" }
+      - alert: HighErrorRate
+        expr: job:http_requests:error_ratio_5m > 0.02
+        for: 5m
+        labels: { severity: critical }
+        annotations: { summary: "More than 2% of requests return 5xx" }
+      - alert: HighP99Latency
+        expr: max(route:http_request_duration_seconds:p99_5m) > 1
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "p99 latency above 1 s on {{ $labels.route }}" }
+      - alert: DependencyDown
+        expr: min by (dependency) (dependency_up) == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "{{ $labels.dependency }} is failing readiness checks" }
