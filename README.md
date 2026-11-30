@@ -40,6 +40,7 @@ pnpm lint && pnpm typecheck && pnpm build
 DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres pnpm test   # integration tests skip without it; each run uses its own database
 pnpm --filter @legal-bench/web dev            # web on :3001, API_URL defaults to http://localhost:3000
 k6 run -e API_KEY=lb_... apps/api/load/k6.js
+cd apps/web && E2E_API_KEY=lb_... pnpm e2e   # Playwright against the running stack; uses your installed Chrome
 ```
 
 ## Tech
@@ -87,6 +88,7 @@ scripts/         smoke.sh, backup.sh, restore.sh, backup-restore-test.sh
 
 - **Backups:** `scripts/backup.sh` writes a `pg_dump` and `scripts/restore.sh` restores one. `scripts/backup-restore-test.sh` restores into a scratch database and compares row counts per table. CI runs it on every push.
 - **Staging smoke test:** `scripts/smoke.sh <base-url> [api-key]` checks health, readiness and reads. With a key, it also checks a submission and its idempotent retry. CI runs it against the Compose stack, and you can point it at staging after a deploy.
+- **Image and code scanning:** CI scans every image with Trivy and fails on fixable HIGH or CRITICAL CVEs. CodeQL runs on pushes, pull requests and weekly. Runtime images drop npm and corepack, and the Node base image is pinned by digest.
 - **Rollback:** CI tags images with the git SHA, so you can roll back by redeploying the previous SHA. Migrations are additive only (expand, then contract), so the previous image runs against the new schema. Never drop or rename a column in the same release that stops using it.
 
 **Security:**
