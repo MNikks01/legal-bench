@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { citationPRF, loadBenchmark, normalizeCitation, publicBenchmark, scoreSubmission, tokenF1 } from "../../src/core/index.js";
+import {
+  citationPRF,
+  loadBenchmark,
+  normalizeCitation,
+  publicBenchmark,
+  scoreSubmission,
+  tokenF1,
+} from "../../src/modules/benchmark/index.js";
 
 describe("tokenF1", () => {
   it("is 1 for identical text, ignoring case, punctuation and stopwords", () => {

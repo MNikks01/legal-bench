@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { baselineTarget, httpTarget, loadBenchmark, runHarness, scoreSubmission } from "../../src/core/index.js";
+import { baselineTarget, httpTarget, loadBenchmark, runHarness, scoreSubmission } from "../../src/modules/benchmark/index.js";
 
 describe("baseline", () => {
   it("answers every question and beats zero but not gold", async () => {

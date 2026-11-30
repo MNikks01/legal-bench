@@ -26,6 +26,10 @@ services:
       DATABASE_URL: postgres://legalbench:${POSTGRES_PASSWORD}@postgres:5432/legalbench
       RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
       SUBMIT_LIMIT_PER_MINUTE: ${SUBMIT_LIMIT_PER_MINUTE:-10}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      APP_ENV: ${APP_ENV:-development}
+      GIT_SHA: ${GIT_SHA:-}
     ports: ["3000:3000"]
     depends_on:
       postgres: { condition: service_healthy }
@@ -39,6 +43,13 @@ services:
     tmpfs: [/app/apps/web/.next/cache]
     depends_on:
       api: { condition: service_healthy }
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    volumes: ["./ops/prometheus:/etc/prometheus:ro"]
+    ports: ["9090:9090"]
+    depends_on: [api]
 
 volumes:
   pgdata:
