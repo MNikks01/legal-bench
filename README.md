@@ -2,6 +2,8 @@
 
 An open benchmark for legal research systems on Indian law, a harness to run any system against it, and a public leaderboard.
 
+![legal-bench demo](docs/demo.gif)
+
 ## Features
 
 - **Dataset** (`apps/api/data/benchmark.json`): 35 short-answer questions on the Constitution, BNS/BNSS/BSA, contract, arbitration, family, corporate and data-protection statutes, and leading Supreme Court judgments. Each question has a gold answer and canonical citations, such as `COI:art:21`, `BNS:s:103` or `CASE:kesavananda-bharati-v-state-of-kerala-1973`.
